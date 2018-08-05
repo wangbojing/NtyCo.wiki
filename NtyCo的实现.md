@@ -91,11 +91,32 @@ IO同步操作，每1000个连接接入的服务器响应时间（6500ms左右�
  ![](http://bojing.wang/wp-content/uploads/2018/08/3.png)
 
 IO异步操作与IO同步操作
-1. 对比项	        IO同步操作	IO异步操作 <br/>
-2. Sockfd管理	        管理方便	        多个线程共同管理 <br/>
-3. 代码逻辑	        程序整体逻辑清晰	子模块逻辑清晰 <br/>
-4. 程序性能	        响应时间长性能差	响应时间短，性能好 <br/>
-
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>IO同步操作</th>	
+<th>IO异步操作</th>
+</tr> 
+</thead>
+<tbody>
+<tr>
+<th>Sockfd管理</th>
+<th>管理方便</th>
+<th>多个线程共同管理</th>
+</tr>
+<tr>
+<th>代码逻辑</th>	        
+<th>程序整体逻辑清晰</th>
+<th>子模块逻辑清晰</th>
+</tr>
+<tr>
+<th>程序性能</th>	        
+<th>响应时间长性能差</th>	
+<th>响应时间短，性能好</th>
+</tr>
+</tbody>
+</table>
 有没有一种方式，有异步性能，同步的代码逻辑。来方便编程人员对IO操作的组件呢？ 有，采用一种轻量级的协程来实现。在每次send或者recv之前进行切换，再由调度器来处理epoll_wait的流程。
 就是采用了基于这样的思考，写了[NtyCo](https://github.com/wangbojing/NtyCo)，实现了一个IO异步操作与协程结合的组件。
 
