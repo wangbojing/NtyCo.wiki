@@ -549,7 +549,10 @@ while (1) {
 
 按照每一个连接启动一个协程来测试。每一个协程栈空间 4096byte
 6G内存 –> 测试协程数量100W无异常，同时能够正常收发数据。
- 
+
+![](http://bojing.wang/wp-content/uploads/2018/08/8.1.png)
+<br/>
+![](http://bojing.wang/wp-content/uploads/2018/08/8.2.png)
 
  
 
