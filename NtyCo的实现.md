@@ -325,7 +325,7 @@ co->events = 0;
 yield： 让出CPU。
 void nty_coroutine_yield(nty_coroutine *co)
 参数：当前运行的协程实例 <br/>
-调用后该函数不会立即返回，而是切换到最近执行resume的上下文。该函数返回是在执行resume的时候，会有调度器统一选择resume的，然后再次调用yield的。resume与yield是两个可逆过程的原子操作。<br/>
+调用后该函数不会立即返回，而是切换到最近执行resume的上下文。该函数返回是在执行resume的时候，会有调度器统一选择resume的，然后再次调用yield的。resume与yield是两个可逆过程的原语操作。<br/>
 
 resume：恢复协程的运行权
 int nty_coroutine_resume(nty_coroutine *co)
